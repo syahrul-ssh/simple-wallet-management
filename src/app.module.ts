@@ -5,6 +5,8 @@ import { DatabaseModule } from './config/database/database.module';
 import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './module/auth/auth.module';
 import { UserModule } from './module/user/user.module';
+import { WalletModule } from './module/wallet/wallet.module';
+import { TransactionModule } from './module/transaction/transaction.module';
 
 @Module({
   imports: [
@@ -13,7 +15,9 @@ import { UserModule } from './module/user/user.module';
     }),
     DatabaseModule,
     AuthModule,
-    UserModule
+    UserModule,
+    WalletModule,
+    TransactionModule
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -5,11 +5,13 @@ import { User } from 'src/entities/user.entity';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { RegisterDto } from './dto/auth.dto';
+import { Wallet } from 'src/entities/wallet.entity';
 
 @Injectable()
 export class AuthService {
   constructor(
     @InjectRepository(User) private usersRepo: Repository<User>,
+    @InjectRepository(Wallet) private walletsRepo: Repository<Wallet>,
     private jwtService: JwtService,
   ) {}
 
@@ -20,6 +22,13 @@ export class AuthService {
       ...dto,
       password: hash,
     });
+
+    const wallet = this.walletsRepo.create({
+      user,
+      balance: 0,
+      currency: 'IDR',
+    });
+    await this.walletsRepo.save(wallet);
 
     return { message: 'User registered' };
   }

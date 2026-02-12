@@ -16,6 +16,7 @@ import { DatabaseProviders } from './database.providers';
         username: config.get<string>('DB_USER'),
         password: config.get<string>('DB_PASSWORD'),
         database: config.get<string>('DB_NAME'),
+        entities: [__dirname + '/../../**/*.entity{.ts,.js}'],
         autoLoadEntities: true,
         synchronize: false,
         logging: config.get<string>('NODE_ENV') !== 'production',
